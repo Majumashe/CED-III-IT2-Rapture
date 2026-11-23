@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,F1_Score,Cohens_Kappa,Params,Train_Time_s
+Dense_NN,0.047,0.0022,0.047,0.0042,0.0,642113,99.24
+Vanilla_RNN,0.047,0.0022,0.047,0.0042,0.0,644193,158.55
+LSTM,0.047,0.0022,0.047,0.0042,0.0,653505,309.06
