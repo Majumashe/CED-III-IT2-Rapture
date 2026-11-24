@@ -1,2 +1,2 @@
 modelo,accuracy,precision,recall,f1,kappa
-DNN,0.725,0.726,0.725,0.725,0.45
+DNN,0.755,0.755,0.755,0.755,0.51
