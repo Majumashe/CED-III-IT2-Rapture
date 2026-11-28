@@ -1,4 +1,5 @@
 import tensorflow as tf
+from tensorflow.keras import Input
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, SimpleRNN, Dense, Dropout, SpatialDropout1D, LSTM
 
@@ -20,8 +21,10 @@ def build_rnn_model(vocab_size, embedding_dim=64, max_len=30, rnn_units=64, drop
     return model
 
 def build_lstm_model(vocab_size, embedding_dim=64, max_len=30, hidden_units=64,dropout_rate=0.3, lr=1e-3):
+    
     model = Sequential([
-        Embedding(input_dim=vocab_size, output_dim=embedding_dim, input_length=max_len),
+        Input(shape=(max_len,)),
+        Embedding(input_dim=vocab_size, output_dim=embedding_dim),
         SpatialDropout1D(0.2),
         LSTM(hidden_units, dropout=dropout_rate, recurrent_dropout=0.2),
         Dense(32, activation='relu'),
