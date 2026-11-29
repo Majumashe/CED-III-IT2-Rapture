@@ -1,0 +1,7 @@
+Modelo,Entrada,Accuracy,Precision,Recall,F1,Kappa,Parametros,Tiempo_s
+Dummy (stratified),no lee el texto,0.5,0.5,0.5,0.5,0.0,0,0.0
+Dense NN (TF-IDF),"tokens, vector TF-IDF",0.76,0.76,0.76,0.76,0.52,67617,3.4
+Dense NN (embeddings),"texto, MAX_LEN 30",0.72,0.721,0.72,0.72,0.44,159361,2.69
+Vanilla RNN,"texto, MAX_LEN 30",0.535,0.535,0.535,0.535,0.07,179777,2.39
+LSTM,"texto, MAX_LEN 30",0.695,0.695,0.695,0.695,0.39,253889,12.96
+LSTM (sin stopwords),"tokens, MAX_LEN 15",0.71,0.76,0.71,0.695,0.42,240193,21.73
