@@ -4,7 +4,7 @@ from tensorflow.keras.models import Sequential
 from tensorflow.keras.layers import Embedding, SimpleRNN, Dense, Dropout, SpatialDropout1D, LSTM
 
 
-def build_rnn_model(vocab_size, embedding_dim=64, max_len=30, rnn_units=64, dropout_rate=0.3, lr=1e-3):
+def build_rnn_model(vocab_size, embedding_dim=64, max_len=32, rnn_units=64, dropout_rate=0.3, lr=1e-3):
     model = Sequential([
         Embedding(input_dim=vocab_size, output_dim=embedding_dim, input_length=max_len),
         SpatialDropout1D(0.2),
@@ -20,7 +20,8 @@ def build_rnn_model(vocab_size, embedding_dim=64, max_len=30, rnn_units=64, drop
     )
     return model
 
-def build_lstm_model(vocab_size, embedding_dim=64, max_len=30, hidden_units=64,dropout_rate=0.3, lr=1e-3):
+def build_lstm_model(vocab_size, embedding_dim=64, max_len=32, hidden_units=64,dropout_rate=0.3, lr=1e-3):
+    
     model = Sequential([
         Input(shape=(max_len,)),
         Embedding(input_dim=vocab_size, output_dim=embedding_dim),
@@ -31,8 +32,53 @@ def build_lstm_model(vocab_size, embedding_dim=64, max_len=30, hidden_units=64,d
         Dense(1, activation='sigmoid')
     ], name='LSTM')
     model.compile(
-        optimizer=tf.keras.optimizers.Adam(learning_rate=lr, clipnorm=1.0),
+        optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
         loss='binary_crossentropy',
         metrics=['accuracy']
     )
     return model
+
+def build_vanilla_rnn(vocab_size, embedding_dim=64, max_len=32, hidden_units=64, dropout_rate=0.3, lr=5e-4, n_classes=2, use_tfidf=True):
+  output_layer = (
+      Dense(1, activation="sigmoid")
+      if n_classes <= 2
+      else Dense(n_classes, activation="softmax")
+  )
+  loss_fn = (
+      "binary_crossentropy"
+      if n_classes <= 2
+      else "sparse_categorical_crossentropy"
+  )
+
+  if use_tfidf:
+    model = Sequential(
+        [
+            Input(shape=(max_len, vocab_size)),
+            SpatialDropout1D(0.2),
+            SimpleRNN(hidden_units, dropout=dropout_rate),
+            Dense(32, activation="relu"),
+            Dropout(dropout_rate),
+            output_layer,
+        ],
+        name="Vanilla_RNN_TFIDF",
+    )
+  else:
+    model = Sequential(
+        [
+            Input(shape=(max_len,)),
+            Embedding(input_dim=vocab_size, output_dim=embedding_dim),
+            SpatialDropout1D(0.2),
+            SimpleRNN(hidden_units, dropout=dropout_rate),
+            Dense(32, activation="relu"),
+            Dropout(dropout_rate),
+            output_layer,
+        ],
+        name="Vanilla_RNN",
+    )
+
+  model.compile(
+      optimizer=tf.keras.optimizers.Adam(learning_rate=lr, clipnorm=1.0),
+      loss=loss_fn,
+      metrics=["accuracy"],
+  )
+  return model
