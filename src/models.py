@@ -21,7 +21,6 @@ def build_rnn_model(vocab_size, embedding_dim=64, max_len=30, rnn_units=64, drop
     return model
 
 def build_lstm_model(vocab_size, embedding_dim=64, max_len=30, hidden_units=64,dropout_rate=0.3, lr=1e-3):
-    
     model = Sequential([
         Input(shape=(max_len,)),
         Embedding(input_dim=vocab_size, output_dim=embedding_dim),
@@ -32,7 +31,7 @@ def build_lstm_model(vocab_size, embedding_dim=64, max_len=30, hidden_units=64,d
         Dense(1, activation='sigmoid')
     ], name='LSTM')
     model.compile(
-        optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
+        optimizer=tf.keras.optimizers.Adam(learning_rate=lr, clipnorm=1.0),
         loss='binary_crossentropy',
         metrics=['accuracy']
     )

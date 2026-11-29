@@ -1,5 +1,5 @@
 params,mean_test_score,std_test_score,mean_fit_time
-"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 128, 'model__lr': 0.0005}",0.7052469740430523,0.013106623960791076,8.325987180074057
-"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 64, 'model__lr': 0.001}",0.699342693585551,0.007580098078182632,6.974629799524943
-"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 128, 'model__lr': 0.001}",0.6977363120927477,0.03141349646670768,8.026783068974813
-"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 64, 'model__lr': 0.0005}",0.6718703976435935,0.031044966033302653,6.783816734949748
+"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 128, 'model__lr': 0.0005}",0.7052469740430523,0.013106623960791076,8.471072594324747
+"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 64, 'model__lr': 0.001}",0.699342693585551,0.007580098078182632,5.677457729975383
+"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 128, 'model__lr': 0.001}",0.6977363120927477,0.03141349646670768,7.170023441314697
+"{'batch_size': 32, 'model__dropout_rate': 0.3, 'model__hidden_units': 64, 'model__lr': 0.0005}",0.6718703976435935,0.031044966033302653,5.293867746988933
