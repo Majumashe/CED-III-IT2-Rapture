@@ -1,0 +1,2 @@
+Model,hidden_units,lr,batch_size,Accuracy,Precision,Recall,F1_Score,Cohens_Kappa,Params,Train_Time_s
+Vanilla_RNN,64,0.0005,16,0.105,0.1019,0.105,0.0872,0.0095,161338,32.21
