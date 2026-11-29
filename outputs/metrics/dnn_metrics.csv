@@ -1,2 +1,2 @@
-modelo,accuracy,precision,recall,f1,kappa
-DNN,0.755,0.755,0.755,0.755,0.51
+modelo,accuracy,precision,recall,f1,kappa,parametros,tiempo_s
+DNN,0.76,0.76,0.76,0.76,0.52,67617,3.4
