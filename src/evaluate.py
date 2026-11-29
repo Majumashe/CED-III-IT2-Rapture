@@ -1,3 +1,11 @@
+import os
+import itertools
+import numpy as np
+import pandas as pd
+import tensorflow as tf
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score, cohen_kappa_score,
     classification_report
@@ -40,7 +48,7 @@ def evaluate_model(model, X_test, y_test, model_name, train_time=None, threshold
     return metrics_row, y_pred
 
 def build_tfidf_sequences(
-    texts, tokenizer, max_len=32, max_features=1500, vectorizer=None
+    texts, tokenizer, max_len=30, max_features=1500, vectorizer=None
 ):
   texts = np.asarray(texts, dtype=str)
 
@@ -83,7 +91,7 @@ def tune_vanilla_rnn_tfidf(
     y_train,
     vocab_size,
     embedding_dim=64,
-    max_len=32,
+    max_len=30,
     param_grid=None,
     cv=3,
     epochs=15,

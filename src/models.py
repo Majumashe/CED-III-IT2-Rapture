@@ -27,7 +27,7 @@ def build_dense_tfidf(input_dim, hidden_units=32, dropout_rate=0.3, lr=1e-3, see
     )
     return model
 
-def build_rnn_model(vocab_size, embedding_dim=64, max_len=32, rnn_units=64, dropout_rate=0.3, lr=1e-3):
+def build_rnn_model(vocab_size, embedding_dim=64, max_len=30, rnn_units=64, dropout_rate=0.3, lr=1e-3):
     model = Sequential([
         Embedding(input_dim=vocab_size, output_dim=embedding_dim, input_length=max_len),
         SpatialDropout1D(0.2),
@@ -43,7 +43,7 @@ def build_rnn_model(vocab_size, embedding_dim=64, max_len=32, rnn_units=64, drop
     )
     return model
 
-def build_lstm_model(vocab_size, embedding_dim=64, max_len=32, hidden_units=64,dropout_rate=0.3, lr=1e-3):
+def build_lstm_model(vocab_size, embedding_dim=64, max_len=30, hidden_units=64,dropout_rate=0.3, lr=1e-3):
     
     model = Sequential([
         Input(shape=(max_len,)),
@@ -55,13 +55,13 @@ def build_lstm_model(vocab_size, embedding_dim=64, max_len=32, hidden_units=64,d
         Dense(1, activation='sigmoid')
     ], name='LSTM')
     model.compile(
-        optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
+        optimizer=tf.keras.optimizers.Adam(learning_rate=lr, clipnorm=1.0),  # evita que el LSTM colapse (ver seccion 5 del notebook 03)
         loss='binary_crossentropy',
         metrics=['accuracy']
     )
     return model
 
-def build_vanilla_rnn(vocab_size, embedding_dim=64, max_len=32, hidden_units=64, dropout_rate=0.3, lr=5e-4, n_classes=2, use_tfidf=True):
+def build_vanilla_rnn(vocab_size, embedding_dim=64, max_len=30, hidden_units=64, dropout_rate=0.3, lr=5e-4, n_classes=2, use_tfidf=True):
   output_layer = (
       Dense(1, activation="sigmoid")
       if n_classes <= 2
